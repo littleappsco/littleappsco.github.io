@@ -7,74 +7,75 @@
 <meta name="description" content="Tiny apps for iPhone &amp; Mac, made by one person.">
 <meta property="og:title" content="Little Apps Co">
 <meta property="og:description" content="Tiny apps for iPhone &amp; Mac, made by one person.">
-<meta name="theme-color" content="#FFD43B">
+<meta name="theme-color" content="#F7F6F2">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-  :root { --bg: #FFD43B; --ink: #1E2240; --card: #FFFFFF; }
+  :root { --bg: #F7F6F2; --ink: #1E2240; --muted: #5B5F78; --line: #E4E2DA; --card: #FFFFFF; --brand: #FFD43B; }
   * { box-sizing: border-box; margin: 0; }
   body {
     background: var(--bg); color: var(--ink);
-    font: 17px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 560px; margin: 0 auto; padding: 40px 20px 32px; }
-  header { text-align: center; margin-bottom: 28px; }
-  .logo { width: 96px; height: 96px; border-radius: 24px; border: 3px solid var(--ink); display: block; margin: 0 auto 16px; }
-  h1 { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
-  .tagline { margin-top: 8px; font-size: 18px; }
-  ul { list-style: none; padding: 0; display: grid; gap: 14px; }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 20px 36px; }
+  header { text-align: center; margin-bottom: 32px; }
+  .logo { width: 80px; height: 80px; border-radius: 20px; display: block; margin: 0 auto 18px; box-shadow: 0 1px 2px rgba(30,34,64,.12); }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+  .tagline { margin-top: 8px; font-size: 17px; color: var(--muted); }
+  .section { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 4px 10px; }
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; }
   .app {
     display: flex; align-items: center; gap: 14px;
-    background: var(--card); border: 3px solid var(--ink); border-radius: 20px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     padding: 14px; color: inherit; text-decoration: none;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform .12s, box-shadow .12s;
+    box-shadow: 0 1px 2px rgba(30,34,64,.05);
+    transition: box-shadow .15s, border-color .15s;
   }
-  .app:hover, .app:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .app:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-  .app:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .icon { width: 64px; height: 64px; border-radius: 15px; flex: none; border: 1px solid rgba(30,34,64,.15); }
+  .app:hover, .app:focus-visible { border-color: #CFCCC1; box-shadow: 0 6px 18px rgba(30,34,64,.08); }
+  .app:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .icon { width: 60px; height: 60px; border-radius: 14px; flex: none; border: 1px solid rgba(30,34,64,.08); }
   .text { flex: 1; min-width: 0; }
-  .name { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 1px 7px; }
-  .desc { font-size: 15px; margin-top: 2px; }
-  .get { flex: none; font-weight: 800; font-size: 14px; background: var(--bg); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; }
-  .all { display: block; text-align: center; margin-top: 22px; font-weight: 700; color: inherit; }
-  footer { margin-top: 36px; text-align: center; }
-  .social { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-  .social a { color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px; font-weight: 700; text-decoration: none; }
-  .social a:hover, .social a:focus-visible { background: var(--ink); color: var(--bg); }
-  .handle { margin-top: 14px; font-size: 14px; }
-  @media (max-width: 380px) { .get { display: none; } }
+  .name { font-weight: 650; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+  .desc { font-size: 15px; margin-top: 2px; color: var(--muted); }
+  .get { flex: none; font-weight: 600; font-size: 14px; background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 14px; }
+  .all { display: block; text-align: center; margin-top: 22px; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  footer { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; }
+  .social { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+  .social a { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .social a:hover, .social a:focus-visible { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  .handle { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 360px) { .get { display: none; } }
   @media (prefers-reduced-motion: reduce) { .app { transition: none; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img class="logo" src="logo.svg" alt="Little Apps Co logo: a smiling letter a" width="96" height="96">
+    <img class="logo" src="logo.svg" alt="Little Apps Co logo: a smiling letter a" width="80" height="80">
     <h1>Little Apps Co</h1>
     <p class="tagline">Tiny apps for iPhone &amp; Mac, made by one person.</p>
   </header>
 
+  <h2 class="section">Apps</h2>
   <ul>
     <li><a class="app" href="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526">
-      <img class="icon" src="icons/stepnova.jpg" alt="" width="64" height="64">
+      <img class="icon" src="icons/stepnova.jpg" alt="" width="60" height="60">
       <span class="text"><span class="name">StepNova <span class="tag">iPhone</span></span>
       <span class="desc">Interval walking timer with steps and route maps.</span></span>
       <span class="get">Get</span></a></li>
     <li><a class="app" href="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220">
-      <img class="icon" src="icons/cardhaven.jpg" alt="" width="64" height="64">
+      <img class="icon" src="icons/cardhaven.jpg" alt="" width="60" height="60">
       <span class="text"><span class="name">Cardhaven <span class="tag">iPhone</span></span>
       <span class="desc">Every store and loyalty card in one wallet.</span></span>
       <span class="get">Get</span></a></li>
     <li><a class="app" href="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111">
-      <img class="icon" src="icons/subspot.jpg" alt="" width="64" height="64">
+      <img class="icon" src="icons/subspot.jpg" alt="" width="60" height="60">
       <span class="text"><span class="name">Subspot <span class="tag">iPhone</span></span>
       <span class="desc">See what subscriptions cost and get reminded before renewals.</span></span>
       <span class="get">Get</span></a></li>
     <li><a class="app" href="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948">
-      <img class="icon" src="icons/tidydisk.png" alt="" width="64" height="64">
+      <img class="icon" src="icons/tidydisk.png" alt="" width="60" height="60">
       <span class="text"><span class="name">TidyDisk <span class="tag">Mac</span></span>
       <span class="desc">Find junk and big files and free up disk space.</span></span>
       <span class="get">Get</span></a></li>
