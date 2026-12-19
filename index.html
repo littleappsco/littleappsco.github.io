@@ -6,42 +6,12 @@
 <title>Little Apps Co</title>
 <meta name="description" content="Tiny apps for iPhone &amp; Mac.">
 <meta property="og:title" content="Little Apps Co">
-<meta property="og:description" content="Tiny apps for iPhone &amp; Mac.">
+<meta property="og:description" content="Tiny apps for iPhone &amp; Mac. See what each one does before you download.">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<style>
-  :root { --bg: #FFFFFF; --soft: #F5F5F7; --line: #E8E8ED; --ink: #1E2240; --muted: #6E7088; --brand: #FFD43B; }
-  * { box-sizing: border-box; margin: 0; }
-  body { background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
-  main { max-width: 960px; margin: 0 auto; padding: 0 20px 36px; }
-  header { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 12px 0; margin-bottom: 24px; background: var(--ink); color: #fff; box-shadow: 0 0 0 100vmax var(--ink); clip-path: inset(0 -100vmax); }
-  .logo { width: 48px; height: 48px; border-radius: 13px; flex: none; }
-  h1 { font-size: 24px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
-  .tagline { margin-top: 2px; font-size: 14.5px; font-weight: 500; color: #C9CBE0; line-height: 1.35; }
-  @media (min-width: 640px) { header { padding: 16px 0; } .logo { width: 52px; height: 52px; } h1 { font-size: 28px; } .tagline { font-size: 16px; } }
-  .section { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; margin: 0 2px 16px; }
-  ul { list-style: none; padding: 0; display: grid; gap: 14px; }
-  @media (min-width: 640px) { ul { grid-template-columns: 1fr 1fr; } }
-  .app { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 20px; padding: 16px; color: inherit; text-decoration: none; transition: background .15s, transform .15s; height: 100%; }
-  .app:hover, .app:focus-visible { background: #ECECF1; transform: translateY(-2px); }
-  .app:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .icon { width: 64px; height: 64px; border-radius: 15px; flex: none; box-shadow: 0 2px 6px rgba(30,34,64,.12); }
-  .text { flex: 1; min-width: 0; }
-  .name { font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tag { font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-  .desc { font-size: 15px; font-weight: 500; margin-top: 2px; color: #4A4D66; }
-  .get { flex: none; font-weight: 700; font-size: 14px; background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 15px; }
-  .all { display: block; text-align: center; margin-top: 26px; font-weight: 650; font-size: 15px; color: var(--ink); }
-  footer { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center; }
-  .social { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
-  .social a { color: var(--ink); background: var(--soft); border-radius: 999px; padding: 10px 12px; display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 13.5px; text-decoration: none; transition: background .15s; }
-  .social a:hover, .social a:focus-visible { background: #E4E5EE; }
-  .handle { margin-top: 14px; font-size: 13px; color: var(--muted); }
-  @media (min-width: 900px) { h1 { font-size: 32px; } .tagline { font-size: 17px; } .section { font-size: 26px; } .icon { width: 72px; height: 72px; border-radius: 17px; } .app { padding: 20px; gap: 18px; } .name { font-size: 18px; } .desc { font-size: 16px; } ul { gap: 18px; } }
-  @media (max-width: 360px) { .get { display: none; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="homepage">
 <main>
   <header>
     <img class="logo" src="logo.svg" alt="Little Apps Co logo: a smiling letter a" width="56" height="56">
@@ -49,34 +19,28 @@
     <p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div>
   </header>
 
-  <h2 class="section">Apps</h2>
-  <ul>
-    <li><a class="app" href="stepnova/">
-      <img class="icon" src="icons/stepnova.jpg" alt="" width="60" height="60">
-      <span class="text"><span class="name">StepNova <span class="tag">iPhone</span></span>
-      <span class="desc">Interval walking timer with steps and route maps.</span></span>
-      <span class="get">Details</span></a></li>
-    <li><a class="app" href="cardhaven/">
-      <img class="icon" src="icons/cardhaven.jpg" alt="" width="60" height="60">
-      <span class="text"><span class="name">Cardhaven <span class="tag">iPhone</span></span>
-      <span class="desc">Every store and loyalty card in one wallet.</span></span>
-      <span class="get">Details</span></a></li>
-    <li><a class="app" href="subspot/">
-      <img class="icon" src="icons/subspot.jpg" alt="" width="60" height="60">
-      <span class="text"><span class="name">Subspot <span class="tag">iPhone</span></span>
-      <span class="desc">See what subscriptions cost and get reminded before renewals.</span></span>
-      <span class="get">Details</span></a></li>
-    <li><a class="app" href="datewise/">
-      <img class="icon" src="icons/datewise.jpg" alt="" width="60" height="60">
-      <span class="text"><span class="name">Datewise <span class="tag">iPhone</span></span>
-      <span class="desc">Count days, ages and business days, with the working shown.</span></span>
-      <span class="get">Details</span></a></li>
-    <li><a class="app" href="tidydisk/">
-      <img class="icon" src="icons/tidydisk.png" alt="" width="60" height="60">
-      <span class="text"><span class="name">TidyDisk <span class="tag">Mac</span></span>
-      <span class="desc">Find junk and big files and free up disk space.</span></span>
-      <span class="get">Details</span></a></li>
-  </ul>
+  <section class="homehero">
+    <h2>Small apps that do one thing well.</h2>
+    <p>See what each one does, watch it work, and download only what you need.</p>
+  </section>
+
+  <ul class="tiles">
+    <li><a class="tile" href="stepnova/" style="--c:#B01FC9">
+      <div class="tt"><img class="icon" src="icons/stepnova.jpg" alt="" width="64" height="64"><div><h3>StepNova <span class="tag">iPhone</span></h3><p>Interval walking timer with steps and route maps.</p></div></div>
+      <img class="peek" src="media/stepnova/s1.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    <li><a class="tile" href="cardhaven/" style="--c:#6B3FD4">
+      <div class="tt"><img class="icon" src="icons/cardhaven.jpg" alt="" width="64" height="64"><div><h3>Cardhaven <span class="tag">iPhone</span></h3><p>Every store and loyalty card in one wallet.</p></div></div>
+      <img class="peek" src="media/cardhaven/s5.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    <li><a class="tile" href="subspot/" style="--c:#4B42DD">
+      <div class="tt"><img class="icon" src="icons/subspot.jpg" alt="" width="64" height="64"><div><h3>Subspot <span class="tag">iPhone</span></h3><p>See what subscriptions cost and get reminded before renewals.</p></div></div>
+      <img class="peek" src="media/subspot/s1.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    <li><a class="tile" href="datewise/" style="--c:#C2560B">
+      <div class="tt"><img class="icon" src="icons/datewise.jpg" alt="" width="64" height="64"><div><h3>Datewise <span class="tag">iPhone</span></h3><p>Count days, ages and business days, with the working shown.</p></div></div>
+      <img class="peek" src="media/datewise/s4.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    <li><a class="tile" href="tidydisk/" style="--c:#14808A">
+      <div class="tt"><img class="icon" src="icons/tidydisk.png" alt="" width="64" height="64"><div><h3>TidyDisk <span class="tag">Mac</span></h3><p>Find junk and big files and free up disk space.</p></div></div>
+      <img class="peek" src="media/tidydisk/s1.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    </ul>
 
   <a class="all" href="https://apps.apple.com/us/developer/id1891186234">All apps on the App Store →</a>
 
@@ -89,5 +53,8 @@
     <p class="handle">@littleappsco</p>
   </footer>
 </main>
+<script>
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:document.title,url:location.href};try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}catch(_){}});
+</script>
 </body>
 </html>

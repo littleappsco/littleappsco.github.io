@@ -187,6 +187,59 @@ def page(a):
 </html>
 """
 
+def home():
+    old = open("index.html").read()
+    foot = re.search(r"<footer>.*?</footer>", old, re.S).group(0)
+    tiles = ""
+    for a in APPS:
+        L = LAYOUT[a["slug"]]
+        ic = f"icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
+        tiles += f'''<li><a class="tile" href="{a['slug']}/" style="--c:{L['c']}">
+      <div class="tt"><img class="icon" src="{ic}" alt="" width="64" height="64"><div><h3>{e(a['name'])} <span class="tag">{e(a['plat'].replace(' + Apple Watch',''))}</span></h3><p>{e(a['tag'])}</p></div></div>
+      <img class="peek" src="media/{a['slug']}/s{L['hero']}.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+    '''
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Apps Co</title>
+<meta name="description" content="Tiny apps for iPhone &amp; Mac.">
+<meta property="og:title" content="Little Apps Co">
+<meta property="og:description" content="Tiny apps for iPhone &amp; Mac. See what each one does before you download.">
+<meta name="theme-color" content="#1E2240">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="homepage">
+<main>
+  <header>
+    <img class="logo" src="logo.svg" alt="Little Apps Co logo: a smiling letter a" width="56" height="56">
+    <div><h1>Little Apps Co</h1>
+    <p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div>
+  </header>
+
+  <section class="homehero">
+    <h2>Small apps that do one thing well.</h2>
+    <p>See what each one does, watch it work, and download only what you need.</p>
+  </section>
+
+  <ul class="tiles">
+    {tiles}</ul>
+
+  <a class="all" href="https://apps.apple.com/us/developer/id1891186234">All apps on the App Store →</a>
+
+  {foot}
+</main>
+<script>
+document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{{const d={{title:document.title,url:location.href}};try{{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}}catch(_){{}}}});
+</script>
+</body>
+</html>
+'''
+
+_h = home()
+open("index.html", "w").write(_h)
 for a in APPS:
     os.makedirs(a["slug"], exist_ok=True)
     open(f"{a['slug']}/index.html", "w").write(page(a))
