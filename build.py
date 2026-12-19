@@ -6,10 +6,10 @@ from PIL import Image
 
 SITE = "https://littleappsco.github.io"
 APPS = [
- dict(slug="stepnova", name="StepNova", sub="Interval walking", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
+ dict(slug="stepnova", name="StepNova", sub="Walking workouts", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
   id="6761737526", url="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526",
-  tag="Interval walking timer with steps and route maps.",
-  intro="StepNova is an interval walking app, step counter and pedometer. Time your brisk and easy phases with voice cues, map your route, and watch your progress build day after day.",
+  tag="Turns your daily walk into a workout: it tells you when to speed up or slow down, counts steps and maps your route.",
+  intro="StepNova is a walking coach and step counter. A voice tells you when to walk fast and when to slow down, it maps where you went, and watch your progress build day after day.",
   videos=["preview", "preview2"], shots=10, h=460,
   feats=[
    ("Japanese Walking and intervals", "3 minutes brisk, 3 easy, 5 rounds, built in. Also Walk-to-Run, HIIT 40/20, Tabata and Active Recovery, with voice cues for every phase."),
@@ -25,9 +25,9 @@ APPS = [
   pro=["Custom intervals, all training plans and themes", "5 more Virtual Journeys", "Nova Score breakdown and mobility trends", "Safe Walk live location sharing", "Unlimited saved routes and unlimited friends", "25 more achievements, auto-detect activities"],
   proNote="Pro is a subscription or a one-time lifetime purchase, with a free trial for eligible new subscribers. See the App Store for current prices.",
   privacy="Your data is never sold. Walks and routes sync through your private iCloud. Weather and air quality services receive your location. If you sign in, your name and step totals go to Apple's iCloud public database, and Safe Walk keeps your first name, phone number and live location. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) and data not linked to you (health and fitness, purchases, location, identifiers, usage data and diagnostics)."),
- dict(slug="cardhaven", name="Cardhaven", sub="Store card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
+ dict(slug="cardhaven", name="Cardhaven", sub="Loyalty card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
-  tag="Every store and loyalty card in one wallet.",
+  tag="Keep all your store, rewards and membership cards on your phone, so you never forget one at the checkout.",
   intro="Cardhaven keeps every rewards card, punch card and membership barcode in one private wallet: backed up automatically, on your wrist, and shareable with your family. No account to create, no ads.",
   videos=["preview"], shots=9, h=460,
   feats=[
@@ -46,7 +46,7 @@ APPS = [
   privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps, and nothing is stored elsewhere unless you share a card by link. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you, and location and user content used for app functionality (store reminders and shared cards)."),
  dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone + iPad", tg="iPhone · iPad", os="iOS 17+", ext="jpg",
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
-  tag="See what subscriptions cost and get reminded before renewals.",
+  tag="See how much your monthly subscriptions really cost, and get a heads-up before each one charges you.",
   intro="Subspot shows what you spend on subscriptions and reminds you before every renewal, so no payment catches you off guard. No accounts, no bank access, no ads.",
   videos=[], shots=7, h=460,
   feats=[
@@ -65,7 +65,7 @@ APPS = [
   privacy="Your subscription list is kept in the app and, if you choose, syncs privately through your own iCloud. No accounts, no bank access, no ads. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you."),
  dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", tg="iPhone", os="iOS 17+", ext="jpg",
   id="6825633071", url="https://apps.apple.com/us/app/datewise-date-calculator/id6825633071",
-  tag="Count days, ages and business days, with the working shown.",
+  tag="Find out how many days until a date, how old someone is, or how many working days are left.",
   intro="Datewise is the date calculator that shows its working. Count days between dates, add or subtract time, find an exact age, or count business days with public holidays for 25+ countries. Every calculator is free, with no paywall on a result.",
   videos=["preview", "preview2"], shots=9, h=460,
   feats=[
@@ -84,7 +84,7 @@ APPS = [
   privacy="Datewise works offline, with no account and no ads. If you use iCloud, your saved dates sync through your own private iCloud. The App Store privacy label lists analytics and diagnostics data (purchase history, coarse location, device ID, product interaction and other diagnostic data), not linked to you."),
  dict(slug="tidydisk", name="TidyDisk", sub="Disk space cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
-  tag="Find junk and big files and free up disk space.",
+  tag="Free up space on your Mac by safely clearing out junk and big forgotten files.",
   intro="TidyDisk finds what is actually safe to delete and proves it before it touches anything. Everything goes to the Trash, and every action is undoable.",
   videos=[], shots=7, h=270,
   feats=[
@@ -188,11 +188,10 @@ def page(a):
 </head>
 <body class="app{' wide' if L.get('wide') else ''}" style="--c:{L['c']}">
 <main>
-  <header><a class="home" href="../" aria-label="Little Apps Co home"><img class="logo" src="../logo.svg" alt="" width="56" height="56"><div><p class="brand">Little Apps Co</p><p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div></a></header>
+  {nav('../', a['slug'])}
   <section class="hero">
     <div class="ht">
-      <a class="back" href="../">← All apps</a>
-      <img class="icon big" src="{icon}" alt="" width="88" height="88">
+            <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
       <p class="sub"><span class="nw">{e(a['plat'])} ·</span> <span class="nw">{e(a['os'])}</span></p>
@@ -228,6 +227,12 @@ def page(a):
 </html>
 """
 
+def nav(r, cur):
+    # ponytail: one header for every page; app links double as the site index
+    links = "".join(f'<a href="{r}{x['slug']}/"{' aria-current="page"' if x['slug']==cur else ''}><img src="{r}icons/{x['slug']}.{'png' if x['slug']=='tidydisk' else 'jpg'}" alt="" width="28" height="28">{e(x['name'])}</a>' for x in APPS)
+    home = f'<a class="homelink" href="{r or './'}"><span aria-hidden="true">←</span> All apps</a>' if cur else ''
+    return f'<header><a class="home" href="{r or './'}" aria-label="Little Apps Co home"><img class="logo" src="{r}logo.svg" alt="" width="48" height="48"><span class="brand">Little Apps Co</span></a>{home}<nav class="appnav" aria-label="Apps">{links}</nav></header>'
+
 def home():
     old = open("index.html").read()
     foot = re.search(r"<footer>.*?</footer>", old, re.S).group(0)
@@ -260,14 +265,10 @@ def home():
 </head>
 <body class="homepage">
 <main>
-  <header>
-    <img class="logo" src="logo.svg" alt="Little Apps Co logo: a smiling letter a" width="56" height="56">
-    <div><h1>Little Apps Co</h1>
-    <p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div>
-  </header>
+  {nav('', None)}
 
   <section class="homehero">
-    <h2>Small apps that do one thing well.</h2>
+    <h1>Small apps that do one thing well.</h1>
     <p>See what each one does and download only what you need.</p>
     <p class="cta"><button class="btn ghost" data-share>Share this page</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
   </section>
