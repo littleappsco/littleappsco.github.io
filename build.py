@@ -24,7 +24,7 @@ APPS = [
   free=["Japanese Walking and the other interval presets", "Walk, run, cycle, hike and elliptical tracking with GPS routes", "Inca Trail Virtual Journey", "Today screen, streaks, Active Hours, Personal Bests", "Best walk windows", "Apple Watch app, widgets, Live Activity"],
   pro=["Custom intervals, all training plans and themes", "5 more Virtual Journeys", "Nova Score breakdown and mobility trends", "Safe Walk live location sharing", "Unlimited saved routes and unlimited friends", "25 more achievements, auto-detect activities"],
   proNote="Pro is a subscription or a one-time lifetime purchase, with a free trial for eligible new subscribers. See the App Store for current prices.",
-  privacy="Your data is never sold. Walks and routes sync through your private iCloud. Some features do use online services. Weather and air quality services receive your location. If you sign in, your name and daily and weekly step totals are saved to Apple's iCloud public database, even before you add friends. Friends and challenges keep names and progress there, and Safe Walk keeps your first name, phone number and live location. Usage statistics are collected under a random or hashed ID. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) used for app functionality and analytics, and data not linked to you (purchases, usage data and diagnostics). Details are in the privacy policy on the App Store page."),
+  privacy="Your data is never sold. Walks and routes sync through your private iCloud. Weather and air quality services receive your location. If you sign in, your name and step totals go to Apple's iCloud public database, and Safe Walk keeps your first name, phone number and live location. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) and data not linked to you (health and fitness, purchases, location, identifiers, usage data and diagnostics)."),
  dict(slug="cardhaven", name="Cardhaven", sub="Store card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
   tag="Every store and loyalty card in one wallet.",
@@ -88,7 +88,7 @@ APPS = [
   intro="TidyDisk finds what is actually safe to delete and proves it before it touches anything. Everything goes to the Trash, and every action is undoable.",
   videos=[], shots=7, h=270,
   feats=[
-   ("See what you reclaim", "See exactly what you will reclaim before you commit to anything."),
+   ("See what you reclaim", "A preview of the space each cleanup frees, before anything moves to the Trash."),
    ("Storage map and largest files", "A visual map of where your space went, and a list of the biggest files."),
    ("Junk files", "Caches and logs, clearly marked when they will simply regenerate."),
    ("Byte-verified duplicates (Pro)", "Duplicates are matched byte for byte, never by name or size alone."),
@@ -108,7 +108,7 @@ SHARE = """<script>
 document.querySelectorAll('[data-share]').forEach(b=>{const m=b.parentNode.querySelector('.sharemsg');let t;const say=x=>{m.textContent=x;clearTimeout(t);t=setTimeout(()=>m.textContent='',4000)};
  b.onclick=async()=>{const d={title:document.title,url:location.href};
   try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);say('Link copied')}}
-  catch(err){if(err&&err.name==='AbortError')return;say('Copy failed. Long-press the address bar to copy the link.')}}});
+  catch(err){if(err&&err.name==='AbortError')return;say(matchMedia('(pointer: coarse)').matches?'Copy failed. Long-press the address bar to copy the link.':'Copy failed, copy the address from your browser bar')}}});
 </script>"""
 
 # per-app look: accent color, hero screenshot, and which feature gets which screenshot
@@ -195,7 +195,7 @@ def page(a):
       <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
-      <p class="sub">{e(a['plat'])} <span class="nw">· {e(a['os'])}</span></p>
+      <p class="sub"><span class="nw">{e(a['plat'])} ·</span> <span class="nw">{e(a['os'])}</span></p>
       <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
     </div>
     <div class="hs">{shot(L['hero'], 'top')}</div>

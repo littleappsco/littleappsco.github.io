@@ -26,7 +26,7 @@
       <img class="icon big" src="../icons/stepnova.jpg" alt="" width="88" height="88">
       <h1>StepNova</h1>
       <p class="lead">Interval walking timer with steps and route maps.</p>
-      <p class="sub">iPhone, iPad + Apple Watch <span class="nw">· iOS 18+</span></p>
+      <p class="sub"><span class="nw">iPhone, iPad + Apple Watch ·</span> <span class="nw">iOS 18+</span></p>
       <p class="cta"><a class="btn" href="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526">Get on the App Store</a> <button class="btn ghost" data-share>Share</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
     </div>
     <div class="hs"><img class="shot top" src="../media/stepnova/s1.jpg" alt="StepNova screenshot" width="540" height="1168" loading="eager" fetchpriority="high"></div>
@@ -45,7 +45,7 @@
   <p class="note">Pro is a subscription or a one-time lifetime purchase, with a free trial for eligible new subscribers. See the App Store for current prices.</p>
 
   <h2 class="section">Privacy</h2>
-  <p class="note big">Your data is never sold. Walks and routes sync through your private iCloud. Some features do use online services. Weather and air quality services receive your location. If you sign in, your name and daily and weekly step totals are saved to Apple&#x27;s iCloud public database, even before you add friends. Friends and challenges keep names and progress there, and Safe Walk keeps your first name, phone number and live location. Usage statistics are collected under a random or hashed ID. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) used for app functionality and analytics, and data not linked to you (purchases, usage data and diagnostics). Details are in the privacy policy on the App Store page.</p>
+  <p class="note big">Your data is never sold. Walks and routes sync through your private iCloud. Weather and air quality services receive your location. If you sign in, your name and step totals go to Apple&#x27;s iCloud public database, and Safe Walk keeps your first name, phone number and live location. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) and data not linked to you (health and fitness, purchases, location, identifiers, usage data and diagnostics).</p>
 
   <section class="endcta"><h2>StepNova</h2><p>Interval walking timer with steps and route maps.</p><a class="btn light" href="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526">Get on the App Store</a></section>
 
@@ -57,7 +57,7 @@
 document.querySelectorAll('[data-share]').forEach(b=>{const m=b.parentNode.querySelector('.sharemsg');let t;const say=x=>{m.textContent=x;clearTimeout(t);t=setTimeout(()=>m.textContent='',4000)};
  b.onclick=async()=>{const d={title:document.title,url:location.href};
   try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);say('Link copied')}}
-  catch(err){if(err&&err.name==='AbortError')return;say('Copy failed. Long-press the address bar to copy the link.')}}});
+  catch(err){if(err&&err.name==='AbortError')return;say(matchMedia('(pointer: coarse)').matches?'Copy failed. Long-press the address bar to copy the link.':'Copy failed, copy the address from your browser bar')}}});
 </script>
 <script src="../reveal.js"></script>
 </body>
