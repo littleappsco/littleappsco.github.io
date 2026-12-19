@@ -48,7 +48,7 @@ APPS = [
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
   tag="See what all your subscriptions cost, and get a reminder before each one charges you.",
   intro=['Lists everything you pay for monthly or yearly', 'Reminds you before a renewal or free trial ends', 'See every payment on a calendar', 'Shows what you really spend each month', 'Add from a screenshot in seconds', 'No bank access, no account, no ads'],
-  videos=[], shots=7, h=460,
+  videos=["preview"], shots=7, h=460,
   feats=[
    ("Add in seconds", ['Templates for popular services', 'Any billing cycle, weekly to yearly or custom', 'Any currency']),
    ("Import from screenshots", ['Add from a screenshot, a CSV file or a backup']),
