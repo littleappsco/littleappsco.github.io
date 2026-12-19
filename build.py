@@ -6,10 +6,10 @@ from PIL import Image
 
 SITE = "https://littleappsco.github.io"
 APPS = [
- dict(slug="stepnova", name="StepNova", sub="Walking workouts", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
+ dict(slug="stepnova", name="StepNova", sub="Step counter & walking coach", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
   id="6761737526", url="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526",
-  tag="Turns your daily walk into a workout: it tells you when to speed up or slow down, counts steps and maps your route.",
-  intro="StepNova is a walking coach and step counter. A voice tells you when to walk fast and when to slow down, it maps where you went, and watch your progress build day after day.",
+  tag="A friendly step counter that helps you walk more, every day.",
+  intro="StepNova counts your steps, shows how your day is going at a glance, and gives you a simple score for how active you have been. It picks the best hours to head outside based on the weather, maps where you went, and lets you race friends or take virtual journeys to famous places. Guided walks with voice cues are there when you want a proper workout. Works with Apple Watch, widgets and Siri.",
   videos=["preview", "preview2"], shots=10, h=460,
   feats=[
    ("Japanese Walking and intervals", "3 minutes brisk, 3 easy, 5 rounds, built in. Also Walk-to-Run, HIIT 40/20, Tabata and Active Recovery, with voice cues for every phase."),
@@ -27,8 +27,8 @@ APPS = [
   privacy="Your data is never sold. Walks and routes sync through your private iCloud. Weather and air quality services receive your location. If you sign in, your name and step totals go to Apple's iCloud public database, and Safe Walk keeps your first name, phone number and live location. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) and data not linked to you (health and fitness, purchases, location, identifiers, usage data and diagnostics)."),
  dict(slug="cardhaven", name="Cardhaven", sub="Loyalty card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
-  tag="Keep all your store, rewards and membership cards on your phone, so you never forget one at the checkout.",
-  intro="Cardhaven keeps every rewards card, punch card and membership barcode in one private wallet: backed up automatically, on your wrist, and shareable with your family. No account to create, no ads.",
+  tag="All your store and rewards cards on your phone, so you never forget one at the checkout.",
+  intro="Cardhaven replaces the stack of plastic in your wallet. Scan a store card, gym pass or membership barcode once and show it at the register from your iPhone or Apple Watch. Keep gift cards, punch cards, coupons and tickets there too, share cards with your family, and get everything back on a new phone. No account to create, no ads.",
   videos=["preview"], shots=9, h=460,
   feats=[
    ("Built for the register", "The checkout screen boosts brightness automatically and draws each barcode at full sharpness, so scanners read it first time."),
@@ -46,8 +46,8 @@ APPS = [
   privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps, and nothing is stored elsewhere unless you share a card by link. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you, and location and user content used for app functionality (store reminders and shared cards)."),
  dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone + iPad", tg="iPhone · iPad", os="iOS 17+", ext="jpg",
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
-  tag="See how much your monthly subscriptions really cost, and get a heads-up before each one charges you.",
-  intro="Subspot shows what you spend on subscriptions and reminds you before every renewal, so no payment catches you off guard. No accounts, no bank access, no ads.",
+  tag="See what all your subscriptions cost, and get a reminder before each one charges you.",
+  intro="Subspot keeps a list of everything you pay for every month or year, like streaming, apps, gym or cloud storage. It reminds you before a renewal or free trial ends so you can cancel in time, shows them on a calendar, and adds up what you really spend. Add them by hand or from a screenshot. No bank access, no accounts, no ads.",
   videos=[], shots=7, h=460,
   feats=[
    ("Add in seconds", "Templates for popular services, any billing cycle (weekly to yearly or custom) and any currency."),
@@ -65,8 +65,8 @@ APPS = [
   privacy="Your subscription list is kept in the app and, if you choose, syncs privately through your own iCloud. No accounts, no bank access, no ads. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you."),
  dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", tg="iPhone", os="iOS 17+", ext="jpg",
   id="6825633071", url="https://apps.apple.com/us/app/datewise-date-calculator/id6825633071",
-  tag="Find out how many days until a date, how old someone is, or how many working days are left.",
-  intro="Datewise is the date calculator that shows its working. Count days between dates, add or subtract time, find an exact age, or count business days with public holidays for 25+ countries. Every calculator is free, with no paywall on a result.",
+  tag="Answers every “how many days” question: until a date, between dates, someone’s age, working days.",
+  intro="Datewise does the date maths for you. Find the days between two dates or until a birthday, add weeks to a date, get someone’s exact age, or count working days with public holidays for 25+ countries. It also helps plan time off, find meeting times across time zones, track travel-day limits and keep countdowns on your Home Screen. It shows how it got each answer, and every calculator is free.",
   videos=["preview", "preview2"], shots=9, h=460,
   feats=[
    ("Days between dates", "Days, weeks, months and years between any two dates, with one switch to include or exclude the end date."),
@@ -82,10 +82,10 @@ APPS = [
   pro=["Unlimited saved dates", "Your own workdays and holiday calendars", "More widget sizes and Lock Screen widgets", "Live countdown on Lock Screen and Dynamic Island", "Reminders, calculation history, sharing Pro with up to 5 family members"],
   proNote="Pro is optional, one-time, no subscription. See the App Store for the current price.",
   privacy="Datewise works offline, with no account and no ads. If you use iCloud, your saved dates sync through your own private iCloud. The App Store privacy label lists analytics and diagnostics data (purchase history, coarse location, device ID, product interaction and other diagnostic data), not linked to you."),
- dict(slug="tidydisk", name="TidyDisk", sub="Disk space cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
+ dict(slug="tidydisk", name="TidyDisk", sub="Mac storage cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
-  tag="Free up space on your Mac by safely clearing out junk and big forgotten files.",
-  intro="TidyDisk finds what is actually safe to delete and proves it before it touches anything. Everything goes to the Trash, and every action is undoable.",
+  tag="Find out what is filling your Mac and safely free up space.",
+  intro="TidyDisk shows a map of what is taking up room on your Mac, then helps you clear it: junk files, the biggest forgotten files, duplicate copies, near-identical photos, and apps you no longer use. It checks everything is safe before touching it, sends files to the Trash rather than deleting them, and lets you undo any step.",
   videos=[], shots=7, h=270,
   feats=[
    ("See what you reclaim", "A preview of the space each cleanup frees, before anything moves to the Trash."),
