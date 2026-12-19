@@ -94,3 +94,27 @@ body.app { --tint: color-mix(in srgb, var(--c) 9%, #fff); }
 .more { margin: 14px 0 0; font-weight: 700; font-size: 14.5px; color: var(--c); order: 2; }
 .peek { order: 3; display: block; width: 62%; max-width: 240px; margin: 16px auto 0; border-radius: 24px 24px 0 0; box-shadow: 0 -2px 30px rgba(30,34,64,.16); height: 200px; object-fit: cover; object-position: top; }
 .tile .more { order: 1; }
+
+/* hover and motion */
+.btn, .others a, .feats li, .tiers > div, .shot, .back, .all, .tile .peek, .tile .icon, .tile .more { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, filter .18s ease; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--c) 40%, transparent); filter: brightness(1.08); }
+.btn.ghost:hover { background: var(--c); color: #fff; }
+.btn.light:hover { box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.btn:active { transform: translateY(0); }
+.back:hover { color: var(--c); transform: translateX(-3px); }
+.rs .shot:hover, .hs .shot:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 26px 60px rgba(30,34,64,.3); }
+.feats li:hover { transform: translateY(-3px); background: color-mix(in srgb, var(--c) 15%, #fff); box-shadow: 0 8px 22px rgba(30,34,64,.1); }
+.tiers > div:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(30,34,64,.14); }
+.others a:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.tile:hover .peek { transform: translateY(-8px); }
+.tile:hover .icon { transform: rotate(-4deg) scale(1.06); }
+.tile:hover .more { transform: translateX(4px); }
+.all:hover { transform: translateX(4px); }
+.vids video { transition: transform .18s ease; }
+.vids video:hover { transform: scale(1.02); }
+/* gentle fade-up as sections scroll in */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

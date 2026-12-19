@@ -183,6 +183,7 @@ def page(a):
   <footer><p class="handle">@littleappsco · Details above are from the App Store listing.</p></footer>
 </main>
 {SHARE}
+<script src="../reveal.js"></script>
 </body>
 </html>
 """
@@ -234,6 +235,7 @@ def home():
 <script>
 document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{{const d={{title:document.title,url:location.href}};try{{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}}catch(_){{}}}});
 </script>
+<script src="reveal.js"></script>
 </body>
 </html>
 '''
