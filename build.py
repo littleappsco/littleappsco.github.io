@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Generates <app>/index.html from APPS below. Edit the data, run `python3 build.py`.
 Text comes from the live App Store listings; update it when a listing changes."""
-import html, os, re
+import html, os, re, colorsys
+from PIL import Image
 
 SITE = "https://littleappsco.github.io"
 APPS = [
- dict(slug="stepnova", name="StepNova", sub="Interval walking", plat="iPhone + Apple Watch", os="iOS 18+", ext="jpg",
+ dict(slug="stepnova", name="StepNova", sub="Interval walking", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
   id="6761737526", url="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526",
   tag="Interval walking timer with steps and route maps.",
   intro="StepNova is an interval walking app, step counter and pedometer. Time your brisk and easy phases with voice cues, map your route, and watch your progress build day after day.",
@@ -23,8 +24,8 @@ APPS = [
   free=["Japanese Walking and the other interval presets", "Walk, run, cycle, hike and elliptical tracking with GPS routes", "Inca Trail Virtual Journey", "Today screen, streaks, Active Hours, Personal Bests", "Best walk windows", "Apple Watch app, widgets, Live Activity"],
   pro=["Custom intervals, all training plans and themes", "5 more Virtual Journeys", "Nova Score breakdown and mobility trends", "Safe Walk live location sharing", "Unlimited saved routes and unlimited friends", "25 more achievements, auto-detect activities"],
   proNote="Pro is a subscription or a one-time lifetime purchase, with a free trial for eligible new subscribers. See the App Store for current prices.",
-  privacy="Your data is never sold. Walks and routes sync through your private iCloud, and health samples are not sent to our servers. Some features do use online services: weather and air quality services receive your location, friends and challenges store names and step totals in Apple's iCloud public database, and anonymous usage statistics are collected. Details are in the privacy policy on the App Store page."),
- dict(slug="cardhaven", name="Cardhaven", sub="Store card wallet", plat="iPhone + Apple Watch", os="iOS 17+", ext="jpg",
+  privacy="Your data is never sold. Walks and routes sync through your private iCloud, and health samples are not sent to our servers. Some features do use online services: weather and air quality services receive your location, if you sign in, your name and daily and weekly step totals are saved to Apple's iCloud public database, even before you add friends. Friends and challenges keep names and progress there, and Safe Walk keeps your first name, phone number and live location. Usage statistics are collected under a random or hashed ID. Details are in the privacy policy on the App Store page."),
+ dict(slug="cardhaven", name="Cardhaven", sub="Store card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
   tag="Every store and loyalty card in one wallet.",
   intro="Cardhaven keeps every rewards card, punch card and membership barcode in one private wallet: backed up automatically, on your wrist, and shareable with your family. No account to create, no ads.",
@@ -37,13 +38,13 @@ APPS = [
    ("Gift cards, stamps, coupons, tickets", "Track gift card balances (scan a receipt to fill the amount), stamp and punch cards, coupons and event tickets."),
    ("Never lose a card", "Cards sync through your own private iCloud, so a new iPhone or a reinstall brings your wallet back as it was."),
    ("Apple Wallet and sharing", "Add any card to Apple Wallet, or share one by image, number, link or QR code."),
-   ("Switching is quick", "Import existing cards from CSV or photos. Widgets, Face ID lock, expiry reminders and CSV export included."),
+   ("Switching is quick", "Import existing cards with CSV import. Widgets, Face ID lock, expiry reminders and CSV export included."),
   ],
-  free=["Up to 8 cards", "Scanning, manual entry and importing from another app", "iCloud sync and daily snapshots", "Apple Watch app and widgets", "Joining shared family collections"],
+  free=["Up to 8 cards", "Scanning, manual entry and importing from another app", "iCloud sync", "Apple Watch app and widgets", "Joining shared family collections"],
   pro=["Unlimited cards", "Add cards to Apple Wallet", "Store location reminders", "Creating shared family collections"],
   proNote="Pro is a single one-time purchase, not a subscription. See the App Store for the current price.",
-  privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps. The app sends anonymous usage counts (which features get used, never what is on your cards) to a privacy-focused analytics service."),
- dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone", os="iOS 17+", ext="jpg",
+  privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps, and nothing is stored elsewhere unless you share a card by link. The app sends anonymous usage counts (which features get used, never what is on your cards) to a privacy-focused analytics service."),
+ dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone + iPad", tg="iPhone · iPad", os="iOS 17+", ext="jpg",
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
   tag="See what subscriptions cost and get reminded before renewals.",
   intro="Subspot shows what you spend on subscriptions and reminds you before every renewal, so no payment catches you off guard. No accounts, no bank access, no ads.",
@@ -51,7 +52,7 @@ APPS = [
   feats=[
    ("Add in seconds", "Templates for popular services, any billing cycle (weekly to yearly or custom) and any currency."),
    ("Import from screenshots", "Add subscriptions from a screenshot, a CSV file or a backup."),
-   ("Renewal and trial reminders", "A heads-up before each renewal and when a free trial ends, with snooze."),
+   ("Renewal and trial reminders", "A heads-up before each renewal and when a free trial ends."),
    ("Renewal calendar", "See every upcoming payment on a calendar, and add it to your iOS calendar."),
    ("Understand your spending", "Totals by week, month, quarter or year and by category, month-over-month comparison and price history."),
    ("Budget and savings", "An alert when you go over budget, and how much you save by dropping services you no longer use."),
@@ -62,7 +63,7 @@ APPS = [
   pro=["Unlimited subscriptions with one lifetime purchase (no subscription to track your subscriptions)", "Some extras, such as PDF/CSV reports, accent colors and creating a family share, are also Pro"],
   proNote="See the App Store for the current price.",
   privacy="Your data stays on your device and, if you choose, syncs privately through your own iCloud. No accounts, no bank access, no ads."),
- dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", os="iOS 17+", ext="jpg",
+ dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", tg="iPhone", os="iOS 17+", ext="jpg",
   id="6825633071", url="https://apps.apple.com/us/app/datewise-date-calculator/id6825633071",
   tag="Count days, ages and business days, with the working shown.",
   intro="Datewise is the date calculator that shows its working. Count days between dates, add or subtract time, find an exact age, or count business days with public holidays for 25+ countries. Every calculator is free, with no paywall on a result.",
@@ -81,25 +82,25 @@ APPS = [
   pro=["Unlimited saved dates", "Your own workdays and holiday calendars", "More widget sizes and Lock Screen widgets", "Live countdown on Lock Screen and Dynamic Island", "Reminders, calculation history, sharing Pro with up to 5 family members"],
   proNote="Pro is optional, one-time, no subscription. See the App Store for the current price.",
   privacy="The App Store listing says Data Not Collected. Datewise works offline. If you use iCloud, your saved dates sync through your own private iCloud and nowhere else. No ads, no tracking, no account."),
- dict(slug="tidydisk", name="TidyDisk", sub="Disk space cleaner", plat="Mac", os="macOS 15+", ext="jpg",
+ dict(slug="tidydisk", name="TidyDisk", sub="Disk space cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
   tag="Find junk and big files and free up disk space.",
   intro="TidyDisk finds what is actually safe to delete and proves it before it touches anything. Everything goes to the Trash, and every action is undoable.",
   videos=[], shots=7, h=270,
   feats=[
-   ("Biggest wins first", "See what would free the most space, with exactly how much you will reclaim before you commit."),
+   ("See what you reclaim", "See exactly what you will reclaim before you commit to anything."),
    ("Storage map and largest files", "A visual map of where your space went, and a list of the biggest files."),
    ("Junk files", "Caches and logs, clearly marked when they will simply regenerate."),
-   ("Byte-verified duplicates", "Duplicates are matched byte for byte, never by name or size alone."),
-   ("Photos and audio", "Near-duplicates, bursts, low-quality shots and similar audio."),
-   ("Compress", "Shrink large videos with a before and after preview."),
-   ("Uninstaller", "Remove an app together with its leftover files."),
+   ("Byte-verified duplicates (Pro)", "Duplicates are matched byte for byte, never by name or size alone."),
+   ("Photos and audio (Pro)", "Near-duplicates, bursts, low-quality shots and similar audio."),
+   ("Compress (Pro)", "Compress files, with a before and after preview."),
+   ("Uninstaller (Pro)", "Uninstall apps you no longer need."),
    ("Safe by design", "Everything goes to the Trash with undo, and protected folders are never suggested."),
   ],
   free=["Junk files, largest files, storage map, empty items", "Unlimited deletes, no trial clock", "Everything goes to the Trash and is undoable"],
-  pro=["Duplicate finder", "Photos and similar audio", "Compress", "A one-time purchase, not a subscription"],
+  pro=["Duplicate finder (byte-verified)", "Photos (near-duplicates, bursts, low-quality) and similar audio", "Compress, with before and after preview", "Uninstaller", "A one-time purchase, not a subscription"],
   proNote="The free tools are not a trial. See the App Store for the current price.",
-  privacy="TidyDisk works on your Mac. See the privacy policy on the App Store page for details."),
+  privacy="TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store listing does not describe data collection, so for exactly what is collected, read the App Privacy section on the TidyDisk App Store page."),
 ]
 
 e = html.escape
@@ -114,14 +115,47 @@ LAYOUT = {
  "cardhaven": dict(c="#6B3FD4", hero=5, rows={"Built for the register": 1, "On your wrist": 2, "Family collections": 4, "Gift cards, stamps, coupons, tickets": 6, "Apple Wallet and sharing": 3}),
  "subspot": dict(c="#4B42DD", hero=1, rows={"Add in seconds": 6, "Renewal calendar": 2, "Understand your spending": 3, "Widgets": 7}),
  "datewise": dict(c="#C2560B", hero=4, rows={"Leave planner": 1, "Meeting planner": 2, "Exact age": 5, "Schengen and deadlines": 6, "Countdowns and widgets": 8}),
- "tidydisk": dict(c="#14808A", hero=1, wide=True, rows={"Storage map and largest files": 5, "Junk files": 4, "Byte-verified duplicates": 3, "Photos and audio": 6, "Safe by design": 2}),
+ "tidydisk": dict(c="#14808A", hero=1, wide=True, rows={"Storage map and largest files": 5, "Junk files": 4, "Byte-verified duplicates (Pro)": 3, "Photos and audio (Pro)": 6, "Safe by design": 2}),
 }
+
+def _lin(v):
+    v/=255
+    return v/12.92 if v <= .03928 else ((v+.055)/1.055)**2.4
+def _lum(h):
+    r_, g_, b_ = (int(h[i:i+2], 16) for i in (1, 3, 5))
+    return .2126*_lin(r_)+.7152*_lin(g_)+.0722*_lin(b_)
+def contrast(a, b):
+    x, y = sorted([_lum(a), _lum(b)], reverse=True)
+    return (x+.05)/(y+.05)
+def tint(c, p=.09):
+    v = [int(c[i:i+2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(round(255*(1-p)+x*p) for x in v)
+def darken(c, need=4.7):
+    """Keep hue and saturation, lower lightness until text in c on its 9% tint (and white on c) passes."""
+    r_, g_, b_ = (int(c[i:i+2], 16)/255 for i in (1, 3, 5))
+    h, l, sat = colorsys.rgb_to_hls(r_, g_, b_)
+    while contrast(c, tint(c)) < need:
+        l -= .005
+        r_, g_, b_ = colorsys.hls_to_rgb(h, l, sat)
+        c = "#%02X%02X%02X" % (round(r_*255), round(g_*255), round(b_*255))
+    return c
+for _k in LAYOUT:
+    LAYOUT[_k]["c"] = darken(LAYOUT[_k]["c"])
+
+_dims = {}
+def dims(path):
+    if path not in _dims:
+        _dims[path] = Image.open(path).size
+    return _dims[path]
 
 def page(a):
     L = LAYOUT[a["slug"]]
     base = f"../media/{a['slug']}"
     icon = f"../icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
-    shot = lambda n, cls="": f'<img class="shot {cls}" src="{base}/s{n}.jpg" alt="{e(a["name"])} screenshot" loading="lazy">'
+    def shot(n, cls=""):
+        w, h = dims(f"media/{a['slug']}/s{n}.jpg")
+        load = 'loading="eager" fetchpriority="high"' if cls == "top" else 'loading="lazy"'
+        return f'<img class="shot {cls}" src="{base}/s{n}.jpg" alt="{e(a["name"])} screenshot" width="{w}" height="{h}" {load}>'
     rows = "".join(
         f'<section class="row"><div class="rt"><h3>{e(t)}</h3><p>{e(d)}</p></div><div class="rs">{shot(L["rows"][t])}</div></section>'
         for t, d in a["feats"] if t in L["rows"])
@@ -130,7 +164,7 @@ def page(a):
     band = f'<section class="band"><h2>See it in action</h2><div class="vids">{vids}</div></section>' if vids else ""
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     others = "".join(f'<a href="../{o["slug"]}/"><img src="../icons/{o["slug"]}.{"png" if o["slug"]=="tidydisk" else "jpg"}" alt="" width="40" height="40"><span>{o["name"]}</span></a>' for o in APPS if o is not a)
-    og = f"{SITE}/icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
+    og = f"{SITE}/media/og/{a['slug']}.png"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,20 +174,24 @@ def page(a):
 <meta name="description" content="{e(a['name'])}: {e(a['tag'])}">
 <meta property="og:title" content="{e(a['name'])}: {e(a['sub'])}">
 <meta property="og:description" content="{e(a['tag'])}">
+<meta property="og:type" content="website">
 <meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="{SITE}/{a['slug']}/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="app{' wide' if L.get('wide') else ''}" style="--c:{L['c']}">
 <main>
-  <header><a class="home" href="../" aria-label="Little Apps Co home"><img class="logo" src="../logo.svg" alt="" width="56" height="56"><div><h1>Little Apps Co</h1><p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div></a></header>
+  <header><a class="home" href="../" aria-label="Little Apps Co home"><img class="logo" src="../logo.svg" alt="" width="56" height="56"><div><p class="brand">Little Apps Co</p><p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div></a></header>
   <section class="hero">
     <div class="ht">
       <a class="back" href="../">← All apps</a>
       <img class="icon big" src="{icon}" alt="" width="88" height="88">
-      <h2>{e(a['name'])}</h2>
+      <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
       <p class="sub">{e(a['plat'])} · {e(a['os'])}</p>
       <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button></p>
@@ -196,8 +234,8 @@ def home():
         L = LAYOUT[a["slug"]]
         ic = f"icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
         tiles += f'''<li><a class="tile" href="{a['slug']}/" style="--c:{L['c']}">
-      <div class="tt"><img class="icon" src="{ic}" alt="" width="64" height="64"><div><h3>{e(a['name'])} <span class="tag">{e(a['plat'].replace(' + Apple Watch',''))}</span></h3><p>{e(a['tag'])}</p></div></div>
-      <img class="peek" src="media/{a['slug']}/s{L['hero']}.jpg" alt="" loading="lazy"><span class="more">See what it does →</span></a></li>
+      <div class="tt"><img class="icon" src="{ic}" alt="" width="64" height="64"><div><h3>{e(a['name'])} <span class="tag">{e(a['tg'])}</span></h3><p>{e(a['tag'])}</p></div></div>
+      <img class="peek{' wide' if L.get('wide') else ''}" src="media/{a['slug']}/s{L['hero']}.jpg" alt="" width="{dims(f"media/{a['slug']}/s{L['hero']}.jpg")[0]}" height="{dims(f"media/{a['slug']}/s{L['hero']}.jpg")[1]}" loading="{'eager' if a is APPS[0] else 'lazy'}"><span class="more">See what it does →</span></a></li>
     '''
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -208,6 +246,12 @@ def home():
 <meta name="description" content="Tiny apps for iPhone &amp; Mac.">
 <meta property="og:title" content="Little Apps Co">
 <meta property="og:description" content="Tiny apps for iPhone &amp; Mac. See what each one does before you download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/media/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -222,7 +266,8 @@ def home():
 
   <section class="homehero">
     <h2>Small apps that do one thing well.</h2>
-    <p>See what each one does, watch it work, and download only what you need.</p>
+    <p>See what each one does and download only what you need.</p>
+    <p class="cta"><button class="btn" data-share>Share</button></p>
   </section>
 
   <ul class="tiles">
@@ -240,6 +285,50 @@ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{{const 
 </html>
 '''
 
+def og_cards():
+    from PIL import ImageDraw, ImageFont
+    os.makedirs("media/og", exist_ok=True)
+    def font(sz, bold=True):
+        for p, i in (("/System/Library/Fonts/HelveticaNeue.ttc", 1 if bold else 0), ("/System/Library/Fonts/Helvetica.ttc", 1 if bold else 0)):
+            try: return ImageFont.truetype(p, sz, index=i)
+            except Exception: pass
+        return ImageFont.load_default()
+    def rounded(im, r):
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, *im.size), r, fill=255)
+        out = im.convert("RGBA"); out.putalpha(m); return out
+    def wrap(d, text, f, width):
+        lines, cur = [], ""
+        for w in text.split():
+            t = (cur+" "+w).strip()
+            if d.textlength(t, font=f) <= width: cur = t
+            else: lines.append(cur); cur = w
+        return lines+[cur]
+    for a in APPS:
+        L = LAYOUT[a["slug"]]
+        im = Image.new("RGB", (1200, 630), L["c"]); d = ImageDraw.Draw(im)
+        ic = Image.open(f"icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}").convert("RGB").resize((132, 132))
+        im.paste(rounded(ic, 30), (72, 72), rounded(ic, 30))
+        d.text((72, 240), a["name"], font=font(96), fill="#FFFFFF")
+        y = 360
+        for ln in wrap(d, a["tag"], font(38, False), 560 if not L.get("wide") else 480):
+            d.text((72, y), ln, font=font(38, False), fill="#FFFFFF"); y += 52
+        d.text((72, 548), "Little Apps Co  ·  " + a["tg"], font=font(28), fill="#FFFFFF")
+        s = Image.open(f"media/{a['slug']}/s{L['hero']}.jpg").convert("RGB")
+        if L.get("wide"):
+            w = 560; s = s.resize((w, round(s.height*w/s.width))); x, yy = 600, 150
+        else:
+            w = 400; s = s.resize((w, round(s.height*w/s.width))); x, yy = 720, 90
+        sh = rounded(s, 28); im.paste(sh, (x, yy), sh)
+        im.save(f"media/og/{a['slug']}.png", optimize=True)
+    im = Image.new("RGB", (1200, 630), "#1E2240"); d = ImageDraw.Draw(im)
+    d.text((72, 150), "Little Apps Co", font=font(110), fill="#FFFFFF")
+    d.text((72, 290), "Tiny apps for iPhone & Mac.", font=font(48, False), fill="#FFFFFF")
+    for i, a in enumerate(APPS):
+        ic = Image.open(f"icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}").convert("RGB").resize((160, 160))
+        m = rounded(ic, 36); im.paste(m, (72+i*200, 400), m)
+    im.save("media/og/home.png", optimize=True)
+
+og_cards()
 _h = home()
 open("index.html", "w").write(_h)
 for a in APPS:
