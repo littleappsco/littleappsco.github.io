@@ -269,7 +269,7 @@ def home():
 
   <section class="homehero">
     <h1>Small apps that do one thing well.</h1>
-    <p>Simple, private apps for iPhone and Mac that make everyday things easier. Tap any app below to see what it does.</p>
+    <p>Simple apps for iPhone and Mac that make everyday things easier. Tap any app below to see what it does.</p>
     <p class="cta"><button class="btn ghost" data-share>Share this page</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
   </section>
 
