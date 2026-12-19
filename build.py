@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generates <app>/index.html from APPS below. Edit the data, run `python3 build.py`.
 Text comes from the live App Store listings; update it when a listing changes."""
-import html, os, re, colorsys
+import html, os, re, colorsys, hashlib
+CSSV = hashlib.md5(open('style.css', 'rb').read()).hexdigest()[:8]  # ponytail: cache-bust so CSS edits show at once
 from PIL import Image
 
 SITE = "https://littleappsco.github.io"
@@ -186,7 +187,7 @@ def page(a):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v={CSSV}">
 </head>
 <body class="app{' wide' if L.get('wide') else ''}" style="--c:{L['c']}">
 <main>
@@ -263,7 +264,7 @@ def home():
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={CSSV}">
 </head>
 <body class="homepage">
 <main>
