@@ -87,7 +87,7 @@ APPS = [
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
   tag="Find out what is filling your Mac and safely free up space.",
   intro=['See what’s filling up your Mac', 'Clear junk and big forgotten files', 'Remove apps and their leftovers', 'Find duplicate files and near-identical photos', 'Everything goes to the Trash first', 'Undo any step'],
-  videos=[], shots=7, h=270,
+  videos=["preview"], shots=7, h=270,
   feats=[
    ("See what you reclaim", ['Preview the space each cleanup frees, before anything moves to the Trash']),
    ("Storage map and largest files", ['A visual map of where your space went', 'A list of the biggest files']),
