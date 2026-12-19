@@ -9,7 +9,7 @@ APPS = [
  dict(slug="stepnova", name="StepNova", sub="Step counter & walking coach", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 18+", ext="jpg",
   id="6761737526", url="https://apps.apple.com/us/app/stepnova-interval-walking/id6761737526",
   tag="A friendly step counter that helps you walk more, every day.",
-  intro="StepNova counts your steps, shows how your day is going at a glance, and gives you a simple score for how active you have been. It picks the best hours to head outside based on the weather, maps where you went, and lets you race friends or take virtual journeys to famous places. Guided walks with voice cues are there when you want a proper workout. Works with Apple Watch, widgets and Siri.",
+  intro=['Counts your steps and tracks your daily goal', 'A simple daily score for how active you’ve been', 'Picks the best hours to walk, based on the weather', 'Maps every walk, run, ride and hike', 'Race friends or walk virtual journeys to famous places', 'Voice-guided walks when you want a real workout', 'Works on Apple Watch, with widgets and Siri'],
   videos=["preview", "preview2"], shots=10, h=460,
   feats=[
    ("Japanese Walking and intervals", "3 minutes brisk, 3 easy, 5 rounds, built in. Also Walk-to-Run, HIIT 40/20, Tabata and Active Recovery, with voice cues for every phase."),
@@ -28,7 +28,7 @@ APPS = [
  dict(slug="cardhaven", name="Cardhaven", sub="Loyalty card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
   tag="All your store and rewards cards on your phone, so you never forget one at the checkout.",
-  intro="Cardhaven replaces the stack of plastic in your wallet. Scan a store card, gym pass or membership barcode once and show it at the register from your iPhone or Apple Watch. Keep gift cards, punch cards, coupons and tickets there too, share cards with your family, and get everything back on a new phone. No account to create, no ads.",
+  intro=['Every store, rewards and gym card in one place', 'Scan a card once, show it at the register', 'Works on your Apple Watch', 'Gift cards, punch cards, coupons and tickets too', 'Share cards with your family', 'Back on your new phone automatically', 'No account, no ads'],
   videos=["preview"], shots=9, h=460,
   feats=[
    ("Built for the register", "The checkout screen boosts brightness automatically and draws each barcode at full sharpness, so scanners read it first time."),
@@ -47,7 +47,7 @@ APPS = [
  dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone + iPad", tg="iPhone · iPad", os="iOS 17+", ext="jpg",
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
   tag="See what all your subscriptions cost, and get a reminder before each one charges you.",
-  intro="Subspot keeps a list of everything you pay for every month or year, like streaming, apps, gym or cloud storage. It reminds you before a renewal or free trial ends so you can cancel in time, shows them on a calendar, and adds up what you really spend. Add them by hand or from a screenshot. No bank access, no accounts, no ads.",
+  intro=['Lists everything you pay for monthly or yearly', 'Reminds you before a renewal or free trial ends', 'See every payment on a calendar', 'Shows what you really spend each month', 'Add from a screenshot in seconds', 'No bank access, no account, no ads'],
   videos=[], shots=7, h=460,
   feats=[
    ("Add in seconds", "Templates for popular services, any billing cycle (weekly to yearly or custom) and any currency."),
@@ -66,7 +66,7 @@ APPS = [
  dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", tg="iPhone", os="iOS 17+", ext="jpg",
   id="6825633071", url="https://apps.apple.com/us/app/datewise-date-calculator/id6825633071",
   tag="Answers every “how many days” question: until a date, between dates, someone’s age, working days.",
-  intro="Datewise does the date maths for you. Find the days between two dates or until a birthday, add weeks to a date, get someone’s exact age, or count working days with public holidays for 25+ countries. It also helps plan time off, find meeting times across time zones, track travel-day limits and keep countdowns on your Home Screen. It shows how it got each answer, and every calculator is free.",
+  intro=['Days between two dates, or until a birthday', 'Exact age in years, months and days', 'Working days, with holidays for 25+ countries', 'Plan time off and meetings across time zones', 'Track travel-day limits and deadlines', 'Countdowns on your Home Screen', 'Shows its working, and every calculator is free'],
   videos=["preview", "preview2"], shots=9, h=460,
   feats=[
    ("Days between dates", "Days, weeks, months and years between any two dates, with one switch to include or exclude the end date."),
@@ -85,7 +85,7 @@ APPS = [
  dict(slug="tidydisk", name="TidyDisk", sub="Mac storage cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
   tag="Find out what is filling your Mac and safely free up space.",
-  intro="TidyDisk shows a map of what is taking up room on your Mac, then helps you clear it: junk files, the biggest forgotten files, duplicate copies, near-identical photos, and apps you no longer use. It checks everything is safe before touching it, sends files to the Trash rather than deleting them, and lets you undo any step.",
+  intro=['See what’s filling up your Mac', 'Clear junk and big forgotten files', 'Remove apps and their leftovers', 'Find duplicate files and near-identical photos', 'Everything goes to the Trash first', 'Undo any step'],
   videos=[], shots=7, h=270,
   feats=[
    ("See what you reclaim", "A preview of the space each cleanup frees, before anything moves to the Trash."),
@@ -199,7 +199,7 @@ def page(a):
     </div>
     <div class="hs">{shot(L['hero'], 'top')}</div>
   </section>
-  <p class="intro">{e(a['intro'])}</p>
+  <ul class="intro">{''.join(f'<li>{e(x)}</li>' for x in a['intro'])}</ul>
   {rows}
   {band}
   <h2 class="section">And more</h2>
@@ -231,7 +231,7 @@ def nav(r, cur):
     # ponytail: one header for every page; app links double as the site index
     links = "".join(f'<a href="{r}{x['slug']}/"{' aria-current="page"' if x['slug']==cur else ''}><img src="{r}icons/{x['slug']}.{'png' if x['slug']=='tidydisk' else 'jpg'}" alt="" width="28" height="28">{e(x['name'])}</a>' for x in APPS)
     home = f'<a class="homelink" href="{r or './'}"><span aria-hidden="true">←</span> All apps</a>' if cur else ''
-    return f'<header><a class="home" href="{r or './'}" aria-label="Little Apps Co home"><img class="logo" src="{r}logo.svg" alt="" width="48" height="48"><span class="brand">Little Apps Co</span></a>{home}<nav class="appnav" aria-label="Apps">{links}</nav></header>'
+    return f'<header><a class="home" href="{r or './'}" aria-label="Little Apps Co home"><img class="logo" src="{r}logo.svg" alt="" width="48" height="48">{'' if cur else '<span class="brand">Little Apps Co</span>'}</a>{home}<nav class="appnav" aria-label="Apps">{links}</nav></header>'
 
 def home():
     old = open("index.html").read()
