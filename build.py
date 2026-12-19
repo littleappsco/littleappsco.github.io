@@ -108,51 +108,63 @@ document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d
  try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}catch(_){}});
 </script>"""
 
+# per-app look: accent color, hero screenshot, and which feature gets which screenshot
+LAYOUT = {
+ "stepnova": dict(c="#B01FC9", hero=1, rows={"Japanese Walking and intervals": 2, "Virtual Journeys": 3, "Maps and routes": 6, "Best walk windows": 4, "Apple Watch, widgets, Siri": 10}),
+ "cardhaven": dict(c="#6B3FD4", hero=5, rows={"Built for the register": 1, "On your wrist": 2, "Family collections": 4, "Gift cards, stamps, coupons, tickets": 6, "Apple Wallet and sharing": 3}),
+ "subspot": dict(c="#4B42DD", hero=1, rows={"Add in seconds": 6, "Renewal calendar": 2, "Understand your spending": 3, "Widgets": 7}),
+ "datewise": dict(c="#C2560B", hero=4, rows={"Leave planner": 1, "Meeting planner": 2, "Exact age": 5, "Schengen and deadlines": 6, "Countdowns and widgets": 8}),
+ "tidydisk": dict(c="#14808A", hero=1, wide=True, rows={"Storage map and largest files": 5, "Junk files": 4, "Byte-verified duplicates": 3, "Photos and audio": 6, "Safe by design": 2}),
+}
+
 def page(a):
+    L = LAYOUT[a["slug"]]
     base = f"../media/{a['slug']}"
-    items = []
-    for v in a["videos"]:
-        items.append(f'<video src="{base}/{v}.mp4" poster="{base}/{v}.jpg" controls playsinline preload="none" aria-label="{e(a["name"])} app preview"></video>')
-    for n in range(1, a["shots"] + 1):
-        items.append(f'<img src="{base}/s{n}.{a["ext"]}" alt="{e(a["name"])} screenshot {n}" loading="lazy">')
-    feats = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in a["feats"])
+    icon = f"../icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
+    shot = lambda n, cls="": f'<img class="shot {cls}" src="{base}/s{n}.jpg" alt="{e(a["name"])} screenshot" loading="lazy">'
+    rows = "".join(
+        f'<section class="row"><div class="rt"><h3>{e(t)}</h3><p>{e(d)}</p></div><div class="rs">{shot(L["rows"][t])}</div></section>'
+        for t, d in a["feats"] if t in L["rows"])
+    more = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in a["feats"] if t not in L["rows"])
+    vids = "".join(f'<video src="{base}/{v}.mp4" poster="{base}/{v}.jpg" controls playsinline preload="none" aria-label="{e(a["name"])} app preview"></video>' for v in a["videos"])
+    band = f'<section class="band"><h2>See it in action</h2><div class="vids">{vids}</div></section>' if vids else ""
     li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
     others = "".join(f'<a href="../{o["slug"]}/"><img src="../icons/{o["slug"]}.{"png" if o["slug"]=="tidydisk" else "jpg"}" alt="" width="40" height="40"><span>{o["name"]}</span></a>' for o in APPS if o is not a)
-    desc = f'{a["name"]}: {a["tag"]}'
+    og = f"{SITE}/icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(a['name'])}: {e(a['sub'])} | Little Apps Co</title>
-<meta name="description" content="{e(desc)}">
+<meta name="description" content="{e(a['name'])}: {e(a['tag'])}">
 <meta property="og:title" content="{e(a['name'])}: {e(a['sub'])}">
 <meta property="og:description" content="{e(a['tag'])}">
-<meta property="og:image" content="{SITE}/icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}">
+<meta property="og:image" content="{og}">
 <meta property="og:url" content="{SITE}/{a['slug']}/">
 <meta name="theme-color" content="#1E2240">
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="app{' wide' if L.get('wide') else ''}" style="--c:{L['c']}">
 <main>
   <header><a class="home" href="../" aria-label="Little Apps Co home"><img class="logo" src="../logo.svg" alt="" width="56" height="56"><div><h1>Little Apps Co</h1><p class="tagline">Tiny apps for iPhone &amp; Mac.</p></div></a></header>
-  <a class="back" href="../">← All apps</a>
-
   <section class="hero">
-    <img class="icon big" src="../icons/{a['slug']}.{'png' if a['slug']=='tidydisk' else 'jpg'}" alt="" width="96" height="96">
-    <div>
+    <div class="ht">
+      <a class="back" href="../">← All apps</a>
+      <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h2>{e(a['name'])}</h2>
-      <p class="sub">{e(a['sub'])} · {e(a['plat'])} · {e(a['os'])}</p>
+      <p class="lead">{e(a['tag'])}</p>
+      <p class="sub">{e(a['plat'])} · {e(a['os'])}</p>
       <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button></p>
     </div>
+    <div class="hs">{shot(L['hero'], 'top')}</div>
   </section>
   <p class="intro">{e(a['intro'])}</p>
-
-  <div class="strip" tabindex="0" style="--h:{a['h']}px">{''.join(items)}</div>
-
-  <h2 class="section">What it does</h2>
-  <ul class="feats">{feats}</ul>
+  {rows}
+  {band}
+  <h2 class="section">And more</h2>
+  <ul class="feats">{more}</ul>
 
   <h2 class="section">Free and Pro</h2>
   <div class="tiers">
@@ -164,7 +176,7 @@ def page(a):
   <h2 class="section">Privacy</h2>
   <p class="note big">{e(a['privacy'])}</p>
 
-  <p class="cta end"><a class="btn" href="{a['url']}">Get {e(a['name'])} on the App Store</a></p>
+  <section class="endcta"><h2>{e(a['name'])}</h2><p>{e(a['tag'])}</p><a class="btn light" href="{a['url']}">Get on the App Store</a></section>
 
   <h2 class="section">More from Little Apps Co</h2>
   <nav class="others">{others}</nav>
