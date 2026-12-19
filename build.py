@@ -191,6 +191,7 @@ def page(a):
   {nav('../', a['slug'])}
   <section class="hero">
     <div class="ht">
+      <a class="homelink" href="../"><span aria-hidden="true">←</span> All apps</a>
             <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
@@ -230,8 +231,7 @@ def page(a):
 def nav(r, cur):
     # ponytail: one header for every page; app links double as the site index
     links = "".join(f'<a href="{r}{x['slug']}/"{' aria-current="page"' if x['slug']==cur else ''}><img src="{r}icons/{x['slug']}.{'png' if x['slug']=='tidydisk' else 'jpg'}" alt="" width="28" height="28">{e(x['name'])}</a>' for x in APPS)
-    home = f'<a class="homelink" href="{r or './'}"><span aria-hidden="true">←</span> All apps</a>' if cur else ''
-    return f'<header><a class="home" href="{r or './'}" aria-label="Little Apps Co home"><img class="logo" src="{r}logo.svg" alt="" width="48" height="48">{'' if cur else '<span class="brand">Little Apps Co</span>'}</a>{home}<nav class="appnav" aria-label="Apps">{links}</nav></header>'
+    return f'<header><a class="home" href="{r or './'}" aria-label="Little Apps Co home"><img class="logo" src="{r}logo.svg" alt="" width="48" height="48"><span class="brand">Little Apps Co</span></a><nav class="appnav" aria-label="Apps">{links}</nav></header>'
 
 def home():
     old = open("index.html").read()
