@@ -26,13 +26,13 @@
       <img class="icon big" src="../icons/tidydisk.png" alt="" width="88" height="88">
       <h1>TidyDisk</h1>
       <p class="lead">Find junk and big files and free up disk space.</p>
-      <p class="sub">Mac · macOS 15+</p>
-      <p class="cta"><a class="btn" href="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948">Get on the App Store</a> <button class="btn ghost" data-share>Share</button></p>
+      <p class="sub">Mac <span class="nw">· macOS 15+</span></p>
+      <p class="cta"><a class="btn" href="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948">Get on the App Store</a> <button class="btn ghost" data-share>Share</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
     </div>
     <div class="hs"><img class="shot top" src="../media/tidydisk/s1.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="eager" fetchpriority="high"></div>
   </section>
   <p class="intro">TidyDisk finds what is actually safe to delete and proves it before it touches anything. Everything goes to the Trash, and every action is undoable.</p>
-  <section class="row"><div class="rt"><h3>Storage map and largest files</h3><p>A visual map of where your space went, and a list of the biggest files.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s5.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h3>Junk files</h3><p>Caches and logs, clearly marked when they will simply regenerate.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s4.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h3>Byte-verified duplicates (Pro)</h3><p>Duplicates are matched byte for byte, never by name or size alone.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s3.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h3>Photos and audio (Pro)</h3><p>Near-duplicates, bursts, low-quality shots and similar audio.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s6.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h3>Safe by design</h3><p>Everything goes to the Trash with undo, and protected folders are never suggested.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s2.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section>
+  <section class="row"><div class="rt"><h2>Storage map and largest files</h2><p>A visual map of where your space went, and a list of the biggest files.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s5.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h2>Junk files</h2><p>Caches and logs, clearly marked when they will simply regenerate.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s4.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h2>Byte-verified duplicates (Pro)</h2><p>Duplicates are matched byte for byte, never by name or size alone.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s3.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h2>Photos and audio (Pro)</h2><p>Near-duplicates, bursts, low-quality shots and similar audio.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s6.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section><section class="row"><div class="rt"><h2>Safe by design</h2><p>Everything goes to the Trash with undo, and protected folders are never suggested.</p></div><div class="rs"><img class="shot " src="../media/tidydisk/s2.jpg" alt="TidyDisk screenshot" width="1000" height="625" loading="lazy"></div></section>
   
   <h2 class="section">And more</h2>
   <ul class="feats"><li><h3>See what you reclaim</h3><p>See exactly what you will reclaim before you commit to anything.</p></li><li><h3>Compress (Pro)</h3><p>Compress files, with a before and after preview.</p></li><li><h3>Uninstaller (Pro)</h3><p>Uninstall apps you no longer need.</p></li></ul>
@@ -45,7 +45,7 @@
   <p class="note">The free tools are not a trial. See the App Store for the current price.</p>
 
   <h2 class="section">Privacy</h2>
-  <p class="note big">TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store listing does not describe data collection, so for exactly what is collected, read the App Privacy section on the TidyDisk App Store page.</p>
+  <p class="note big">TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store privacy label lists analytics data (purchases and usage data), not linked to you.</p>
 
   <section class="endcta"><h2>TidyDisk</h2><p>Find junk and big files and free up disk space.</p><a class="btn light" href="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948">Get on the App Store</a></section>
 
@@ -54,8 +54,10 @@
   <footer><p class="handle">@littleappsco · Details above are from the App Store listing.</p></footer>
 </main>
 <script>
-document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:document.title,url:location.href};
- try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}catch(_){}});
+document.querySelectorAll('[data-share]').forEach(b=>{const m=b.parentNode.querySelector('.sharemsg');let t;const say=x=>{m.textContent=x;clearTimeout(t);t=setTimeout(()=>m.textContent='',4000)};
+ b.onclick=async()=>{const d={title:document.title,url:location.href};
+  try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);say('Link copied')}}
+  catch(err){if(err&&err.name==='AbortError')return;say('Copy failed. Long-press the address bar to copy the link.')}}});
 </script>
 <script src="../reveal.js"></script>
 </body>

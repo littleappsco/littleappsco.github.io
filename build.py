@@ -24,7 +24,7 @@ APPS = [
   free=["Japanese Walking and the other interval presets", "Walk, run, cycle, hike and elliptical tracking with GPS routes", "Inca Trail Virtual Journey", "Today screen, streaks, Active Hours, Personal Bests", "Best walk windows", "Apple Watch app, widgets, Live Activity"],
   pro=["Custom intervals, all training plans and themes", "5 more Virtual Journeys", "Nova Score breakdown and mobility trends", "Safe Walk live location sharing", "Unlimited saved routes and unlimited friends", "25 more achievements, auto-detect activities"],
   proNote="Pro is a subscription or a one-time lifetime purchase, with a free trial for eligible new subscribers. See the App Store for current prices.",
-  privacy="Your data is never sold. Walks and routes sync through your private iCloud, and health samples are not sent to our servers. Some features do use online services: weather and air quality services receive your location, if you sign in, your name and daily and weekly step totals are saved to Apple's iCloud public database, even before you add friends. Friends and challenges keep names and progress there, and Safe Walk keeps your first name, phone number and live location. Usage statistics are collected under a random or hashed ID. Details are in the privacy policy on the App Store page."),
+  privacy="Your data is never sold. Walks and routes sync through your private iCloud. Some features do use online services. Weather and air quality services receive your location. If you sign in, your name and daily and weekly step totals are saved to Apple's iCloud public database, even before you add friends. Friends and challenges keep names and progress there, and Safe Walk keeps your first name, phone number and live location. Usage statistics are collected under a random or hashed ID. The App Store privacy label lists data linked to you (health and fitness, location, contact info, contacts, user content and identifiers) used for app functionality and analytics, and data not linked to you (purchases, usage data and diagnostics). Details are in the privacy policy on the App Store page."),
  dict(slug="cardhaven", name="Cardhaven", sub="Store card wallet", plat="iPhone, iPad + Apple Watch", tg="iPhone · iPad · Watch", os="iOS 17+", ext="jpg",
   id="6793699220", url="https://apps.apple.com/us/app/cardhaven-store-card-wallet/id6793699220",
   tag="Every store and loyalty card in one wallet.",
@@ -38,12 +38,12 @@ APPS = [
    ("Gift cards, stamps, coupons, tickets", "Track gift card balances (scan a receipt to fill the amount), stamp and punch cards, coupons and event tickets."),
    ("Never lose a card", "Cards sync through your own private iCloud, so a new iPhone or a reinstall brings your wallet back as it was."),
    ("Apple Wallet and sharing", "Add any card to Apple Wallet, or share one by image, number, link or QR code."),
-   ("Switching is quick", "Import existing cards with CSV import. Widgets, Face ID lock, expiry reminders and CSV export included."),
+   ("Switching is quick", "Bring your cards over from another app with a CSV file. Widgets, Face ID lock, expiry reminders and CSV export included."),
   ],
   free=["Up to 8 cards", "Scanning, manual entry and importing from another app", "iCloud sync", "Apple Watch app and widgets", "Joining shared family collections"],
   pro=["Unlimited cards", "Add cards to Apple Wallet", "Store location reminders", "Creating shared family collections"],
   proNote="Pro is a single one-time purchase, not a subscription. See the App Store for the current price.",
-  privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps, and nothing is stored elsewhere unless you share a card by link. The app sends anonymous usage counts (which features get used, never what is on your cards) to a privacy-focused analytics service."),
+  privacy="Your cards live in your own iCloud account. No accounts, no ads, no advertising ID, no tracking across apps, and nothing is stored elsewhere unless you share a card by link. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you, and location and user content used for app functionality (store reminders and shared cards)."),
  dict(slug="subspot", name="Subspot", sub="Subscription tracker", plat="iPhone + iPad", tg="iPhone · iPad", os="iOS 17+", ext="jpg",
   id="6818923111", url="https://apps.apple.com/us/app/subspot-subscription-tracker/id6818923111",
   tag="See what subscriptions cost and get reminded before renewals.",
@@ -62,7 +62,7 @@ APPS = [
   free=["Track up to 5 subscriptions", "Reminders, calendar, spending charts and widgets", "Screenshot, CSV and backup import", "iCloud sync and automatic daily backups"],
   pro=["Unlimited subscriptions with one lifetime purchase (no subscription to track your subscriptions)", "Some extras, such as PDF/CSV reports, accent colors and creating a family share, are also Pro"],
   proNote="See the App Store for the current price.",
-  privacy="Your data stays on your device and, if you choose, syncs privately through your own iCloud. No accounts, no bank access, no ads."),
+  privacy="Your subscription list is kept in the app and, if you choose, syncs privately through your own iCloud. No accounts, no bank access, no ads. The App Store privacy label lists analytics and diagnostics data (purchases, coarse location, device ID, usage data and diagnostics), not linked to you."),
  dict(slug="datewise", name="Datewise", sub="Date calculator", plat="iPhone", tg="iPhone", os="iOS 17+", ext="jpg",
   id="6825633071", url="https://apps.apple.com/us/app/datewise-date-calculator/id6825633071",
   tag="Count days, ages and business days, with the working shown.",
@@ -81,7 +81,7 @@ APPS = [
   free=["Every calculator, no paywall on any result", "3 saved dates", "Countdown widget for the Home Screen", "Siri and Shortcuts, iCloud sync"],
   pro=["Unlimited saved dates", "Your own workdays and holiday calendars", "More widget sizes and Lock Screen widgets", "Live countdown on Lock Screen and Dynamic Island", "Reminders, calculation history, sharing Pro with up to 5 family members"],
   proNote="Pro is optional, one-time, no subscription. See the App Store for the current price.",
-  privacy="The App Store listing says Data Not Collected. Datewise works offline. If you use iCloud, your saved dates sync through your own private iCloud and nowhere else. No ads, no tracking, no account."),
+  privacy="Datewise works offline, with no account and no ads. If you use iCloud, your saved dates sync through your own private iCloud. The App Store privacy label lists analytics and diagnostics data (purchase history, coarse location, device ID, product interaction and other diagnostic data), not linked to you."),
  dict(slug="tidydisk", name="TidyDisk", sub="Disk space cleaner", plat="Mac", tg="Mac", os="macOS 15+", ext="jpg",
   id="6804491948", url="https://apps.apple.com/us/app/tidydisk-disk-space-cleaner/id6804491948",
   tag="Find junk and big files and free up disk space.",
@@ -100,13 +100,15 @@ APPS = [
   free=["Junk files, largest files, storage map, empty items", "Unlimited deletes, no trial clock", "Everything goes to the Trash and is undoable"],
   pro=["Duplicate finder (byte-verified)", "Photos (near-duplicates, bursts, low-quality) and similar audio", "Compress, with before and after preview", "Uninstaller", "A one-time purchase, not a subscription"],
   proNote="The free tools are not a trial. See the App Store for the current price.",
-  privacy="TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store listing does not describe data collection, so for exactly what is collected, read the App Privacy section on the TidyDisk App Store page."),
+  privacy="TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store privacy label lists analytics data (purchases and usage data), not linked to you."),
 ]
 
 e = html.escape
 SHARE = """<script>
-document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{const d={title:document.title,url:location.href};
- try{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}catch(_){}});
+document.querySelectorAll('[data-share]').forEach(b=>{const m=b.parentNode.querySelector('.sharemsg');let t;const say=x=>{m.textContent=x;clearTimeout(t);t=setTimeout(()=>m.textContent='',4000)};
+ b.onclick=async()=>{const d={title:document.title,url:location.href};
+  try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);say('Link copied')}}
+  catch(err){if(err&&err.name==='AbortError')return;say('Copy failed. Long-press the address bar to copy the link.')}}});
 </script>"""
 
 # per-app look: accent color, hero screenshot, and which feature gets which screenshot
@@ -157,7 +159,7 @@ def page(a):
         load = 'loading="eager" fetchpriority="high"' if cls == "top" else 'loading="lazy"'
         return f'<img class="shot {cls}" src="{base}/s{n}.jpg" alt="{e(a["name"])} screenshot" width="{w}" height="{h}" {load}>'
     rows = "".join(
-        f'<section class="row"><div class="rt"><h3>{e(t)}</h3><p>{e(d)}</p></div><div class="rs">{shot(L["rows"][t])}</div></section>'
+        f'<section class="row"><div class="rt"><h2>{e(t)}</h2><p>{e(d)}</p></div><div class="rs">{shot(L["rows"][t])}</div></section>'
         for t, d in a["feats"] if t in L["rows"])
     more = "".join(f"<li><h3>{e(t)}</h3><p>{e(d)}</p></li>" for t, d in a["feats"] if t not in L["rows"])
     vids = "".join(f'<video src="{base}/{v}.mp4" poster="{base}/{v}.jpg" controls playsinline preload="none" aria-label="{e(a["name"])} app preview"></video>' for v in a["videos"])
@@ -193,8 +195,8 @@ def page(a):
       <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
-      <p class="sub">{e(a['plat'])} · {e(a['os'])}</p>
-      <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button></p>
+      <p class="sub">{e(a['plat'])} <span class="nw">· {e(a['os'])}</span></p>
+      <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
     </div>
     <div class="hs">{shot(L['hero'], 'top')}</div>
   </section>
@@ -267,7 +269,7 @@ def home():
   <section class="homehero">
     <h2>Small apps that do one thing well.</h2>
     <p>See what each one does and download only what you need.</p>
-    <p class="cta"><button class="btn" data-share>Share</button></p>
+    <p class="cta"><button class="btn ghost" data-share>Share this page</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
   </section>
 
   <ul class="tiles">
@@ -277,9 +279,7 @@ def home():
 
   {foot}
 </main>
-<script>
-document.querySelectorAll('[data-share]').forEach(b=>b.onclick=async()=>{{const d={{title:document.title,url:location.href}};try{{navigator.share?await navigator.share(d):(await navigator.clipboard.writeText(d.url),b.textContent='Link copied')}}catch(_){{}}}});
-</script>
+{SHARE}
 <script src="reveal.js"></script>
 </body>
 </html>
