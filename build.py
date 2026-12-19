@@ -94,11 +94,11 @@ APPS = [
    ("Byte-verified duplicates (Pro)", "Duplicates are matched byte for byte, never by name or size alone."),
    ("Photos and audio (Pro)", "Near-duplicates, bursts, low-quality shots and similar audio."),
    ("Compress (Pro)", "Compress files, with a before and after preview."),
-   ("Uninstaller (Pro)", "Uninstall apps you no longer need."),
+   ("Uninstaller (free)", "Uninstall apps you no longer need."),
    ("Safe by design", "Everything goes to the Trash with undo, and protected folders are never suggested."),
   ],
-  free=["Junk files, largest files, storage map, empty items", "Unlimited deletes, no trial clock", "Everything goes to the Trash and is undoable"],
-  pro=["Duplicate finder (byte-verified)", "Photos (near-duplicates, bursts, low-quality) and similar audio", "Compress, with before and after preview", "Uninstaller", "A one-time purchase, not a subscription"],
+  free=["Junk files, largest files, storage map, empty items", "Uninstaller: remove apps and their leftovers", "Unlimited deletes, no trial clock", "Everything goes to the Trash and is undoable"],
+  pro=["Duplicate finder (byte-verified)", "Photos (near-duplicates, bursts, low-quality) and similar audio", "Compress, with before and after preview", "One free cleanup with each Pro tool, so you can try it first", "A one-time purchase, not a subscription"],
   proNote="The free tools are not a trial. See the App Store for the current price.",
   privacy="TidyDisk scans your own Mac and sends deleted files to the Trash, with undo. The App Store privacy label lists analytics data (purchases and usage data), not linked to you."),
 ]
@@ -194,7 +194,7 @@ def page(a):
             <img class="icon big" src="{icon}" alt="" width="88" height="88">
       <h1>{e(a['name'])}</h1>
       <p class="lead">{e(a['tag'])}</p>
-      <p class="sub"><span class="nw">{e(a['plat'])} ·</span> <span class="nw">{e(a['os'])}</span></p>
+      <p class="sub"><span class="nw">{e(a['plat'])} ·</span> <span class="nw">{e(a['os'])} ·</span> <span class="nw free">Free download</span></p>
       <p class="cta"><a class="btn" href="{a['url']}">Get on the App Store</a> <button class="btn ghost" data-share>Share</button> <span class="sharemsg" role="status" aria-live="polite"></span></p>
     </div>
     <div class="hs">{shot(L['hero'], 'top')}</div>
@@ -205,10 +205,10 @@ def page(a):
   <h2 class="section">And more</h2>
   <ul class="feats">{more}</ul>
 
-  <h2 class="section">Free and Pro</h2>
+  <h2 class="section">Free to use. Pro if you want more.</h2>
   <div class="tiers">
-    <div><h3>Free</h3><ul>{li(a['free'])}</ul></div>
-    <div><h3>Pro</h3><ul>{li(a['pro'])}</ul></div>
+    <div class="free"><h3>Free, forever</h3><ul>{li(a['free'])}</ul></div>
+    <div class="pro"><h3>Pro adds</h3><ul>{li(a['pro'])}</ul></div>
   </div>
   <p class="note">{e(a['proNote'])}</p>
 

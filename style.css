@@ -73,7 +73,9 @@ body.app { --tint: color-mix(in srgb, var(--c) 9%, #fff); }
 .tiers { display: grid; gap: 12px; }
 @media (min-width: 640px) { .tiers { grid-template-columns: 1fr 1fr; } }
 .tiers > div { border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; }
-.tiers > div:last-child { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tiers .free { background: var(--c); border-color: var(--c); color: #fff; font-size: 16px; }
+.tiers .free ul { font-size: 16px; }
+.sub .free { color: var(--c); font-weight: 750; }
 .tiers h3 { font-size: 17px; margin-bottom: 8px; }
 .tiers ul { display: block; list-style: disc; padding-left: 18px; font-size: 15px; }
 .tiers li { margin: 4px 0; }
